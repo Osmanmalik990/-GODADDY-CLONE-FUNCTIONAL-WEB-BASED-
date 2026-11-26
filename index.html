@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoDaddy Clone – Domains, Hosting &amp; More</title>
+<style>
+:root{--bg:#fff;--pn:#f6f7f7;--fg:#1b1b1b;--mut:#5d6064;--line:#dcdfe0;--ac:#00a4a6;--ac2:#008487;--ok:#1a7f37;--bad:#c62828;--hero:linear-gradient(135deg,#0b2d3a,#00767a);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121516;--pn:#1c2123;--fg:#eceff0;--mut:#9aa3a7;--line:#2e3639;--ac:#2cc9cb;--ac2:#4fdcde;--ok:#4cc26a;--bad:#ff6b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121516;--pn:#1c2123;--fg:#eceff0;--mut:#9aa3a7;--line:#2e3639;--ac:#2cc9cb;--ac2:#4fdcde;--ok:#4cc26a;--bad:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+.sale{background:#111;color:#fff;text-align:center;padding:8px;font-size:14px}.sale b{color:#7fe9ea}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+.hb{max-width:1150px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;margin-right:14px}
+.lm{width:32px;height:32px;border-radius:50% 50% 50% 8px;background:var(--ac);display:grid;place-items:center;color:#fff;font-weight:900}
+.hb nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.hb nav a{padding:8px 12px;border-radius:6px;font-weight:600;white-space:nowrap}.hb nav a:hover,.hb nav a.on{background:var(--pn);color:var(--ac)}
+.btn{border:2px solid var(--fg);background:none;border-radius:6px;padding:9px 18px;font-weight:700}.btn:hover{background:var(--pn)}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff}.pri:hover{background:var(--ac2);border-color:var(--ac2)}
+.sm{padding:5px 12px;font-size:14px;border-width:1px}
+.cb{position:relative}.cb i{position:absolute;top:-8px;right:-8px;background:#e53935;color:#fff;font:700 11px/1 sans-serif;border-radius:10px;padding:3px 6px;font-style:normal}
+.hero{background:var(--hero);color:#fff;padding:60px 16px 50px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,50px);margin:0 0 10px;line-height:1.1}.hero p{opacity:.85;margin:0 0 24px;font-size:18px}
+.sb{max-width:720px;margin:auto;display:flex;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.sb input{flex:1;border:0;padding:16px 18px;font:inherit;font-size:18px;min-width:0;color:#111;outline:0}
+.sb button{border:0;background:var(--ac);color:#fff;font-weight:700;padding:0 28px;font-size:17px}.sb button:hover{background:var(--ac2)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:5px 14px;font-size:14px}
+.chip:hover{background:rgba(255,255,255,.28)}
+main{max-width:1150px;margin:auto;padding:28px 16px 50px}
+h2{font-size:28px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)}
+.card.hot{border:2px solid var(--ac);position:relative}.card.hot:before{content:"Most popular";position:absolute;top:-12px;left:16px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px}
+.price{font-size:34px;font-weight:800}.price small{font-size:14px;font-weight:500;color:var(--mut)}
+.mt{color:var(--mut);font-size:14px}.card ul{padding-left:18px;margin:12px 0}.card li{margin:4px 0}
+.res{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.rw{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.rw:last-child{border:0}
+.rw .n{flex:1;min-width:0;font-size:18px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}.free{background:#e3f6ea;color:#1a7f37}.taken{background:#fdeaea;color:#c62828}.prem{background:#fff4d6;color:#8a5b00}.own{background:#e0f2ff;color:#0b5ea8}
+.main{background:var(--pn)}
+.old{text-decoration:line-through;color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;word-break:break-all}th{color:var(--mut)}
+.inp,select{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:9px 11px;font:inherit;width:100%}
+.inp:focus,select:focus{outline:2px solid var(--ac);outline-offset:-1px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.lab{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.sum{background:var(--pn);border-radius:10px;padding:20px;height:fit-content;position:sticky;top:90px}
+.sum .l{display:flex;justify-content:space-between;margin:6px 0}.sum .t{font-size:22px;font-weight:800;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px}.tabs button{background:none;border:0;padding:10px 16px;font-weight:700;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--ac);border-color:var(--ac)}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer}.sw input{accent-color:var(--ac);width:18px;height:18px}
+.tg{display:inline-flex;background:var(--pn);border-radius:20px;padding:3px;margin-bottom:18px}.tg button{border:0;background:none;padding:7px 18px;border-radius:18px;font-weight:700}.tg .on{background:var(--ac);color:#fff}
+.err{color:var(--bad);font-size:13px;margin-top:3px}
+.empty{text-align:center;padding:50px 16px;color:var(--mut)}
+footer{background:var(--pn);border-top:1px solid var(--line);padding:26px 16px;text-align:center;color:var(--mut);font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;padding:11px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}#toast.on{opacity:1}
+@media(max-width:800px){.two{grid-template-columns:1fr}.sum{position:static}.logo span{display:none}.rw{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="sale">🔥 Cyber sale: use code <b>SAVE20</b> for 20% off your cart</div>
+<header><div class="hb"><a class="logo" href="#home"><div class="lm">G</div><span>GoDaddy Clone</span></a><nav id="nav"></nav><a class="btn sm cb" href="#cart" id="cb">Cart</a><button class="btn sm" id="th" aria-label="Toggle theme">🌓</button></div></header>
+<div id="app"></div>
+<footer>Demo registrar. Availability and purchases are simulated; no real domains are registered and no payments are taken.</footer>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const M=n=>"$"+n.toFixed(2);
+const TL={com:[11.99,21.99],net:[14.99,19.99],org:[12.99,19.99],io:[39.99,59.99],co:[24.99,29.99],dev:[14.99,17.99],app:[16.99,19.99],xyz:[2.99,15.99],online:[3.99,34.99],store:[5.99,49.99],shop:[29.99,34.99],tech:[9.99,49.99]};
+const TAKEN=["google","amazon","facebook","apple","microsoft","netflix","twitter","youtube","example","test","github","openai","tesla","nike","paypal"];
+const PLANS=[["Economy",5.99,["1 website","25 GB storage","Free SSL","Email included"]],["Deluxe",9.99,["Unlimited websites","50 GB storage","Free domain 1st year","Daily backups"]],["Ultimate",14.99,["Unlimited websites","100 GB storage","Priority support","Malware scanning"]]];
+const PRIV=9.99;
+let mem=null;
+function load(){try{const v=localStorage.getItem("gd");if(v)return JSON.parse(v)}catch(e){}return mem||{cart:[],domains:[],hosting:[],orders:[],promo:""}}
+let S=load();
+function save(){mem=S;try{localStorage.setItem("gd",JSON.stringify(S))}catch(e){}}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2000)}
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h};
+let q="",tab="domains",term="m",coErr={},busy=false;
+function status(base,tld){const n=base+"."+tld;if(S.domains.some(d=>d.name===n))return"own";if(TAKEN.includes(base)||hash(n)%100<38)return"taken";return base.length<=3?"prem":"free"}
+function priceOf(base,tld){const p=TL[tld][0];return base.length<=3?Math.round(p*60)+0.99:p}
+function parse(v){let s=v.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];let base=s,tld="com";if(s.includes(".")){const i=s.indexOf(".");base=s.slice(0,i);const t=s.slice(i+1);if(TL[t])tld=t}return{base,tld}}
+const valid=b=>/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(b);
+const inCart=(n)=>S.cart.findIndex(i=>i.type==="domain"&&i.name===n);
+function pg(on,html){
+  const l=[["home","Domains"],["hosting","Hosting"],["account","My Products"]];
+  $("#nav").innerHTML=l.map(([h,t])=>`<a href="#${h}" class="${on===h?"on":""}">${t}</a>`).join("");
+  $("#cb").innerHTML=`🛒 Cart${S.cart.length?`<i>${S.cart.length}</i>`:""}`;
+  app.innerHTML=html;scrollTo(0,0);
+}
+function searchBar(v){return`<form class="sb" id="sf"><input id="si" value="${esc(v)}" placeholder="Find your perfect domain name" aria-label="Domain search" autocomplete="off"><button>Search</button></form>`}
+function bindSearch(){const f=$("#sf");if(f)f.onsubmit=e=>{e.preventDefault();q=$("#si").value.trim();if(!q){toast("Type a domain name first");return}location.hash==="#search"?results():location.hash="search"}}
+function home(){
+  pg("home",`<section class="hero"><h1>The domain you want. The tools you need.</h1><p>Search millions of names and launch your idea today.</p>${searchBar("")}<div class="chips">${["mybrand","coffeeshop","portfolio","startup"].map(x=>`<a class="chip" href="#search" data-q="${x}">${x}.com</a>`).join("")}</div></section>
+  <main><h2>Popular extensions</h2><div class="grid">${Object.entries(TL).slice(0,8).map(([t,[a,b]])=>`<div class="card"><div style="font-size:26px;font-weight:800">.${t}</div><div class="price">${M(a)}<small>/first yr</small></div><div class="mt">Renews at ${M(b)}/yr</div></div>`).join("")}</div>
+  <h2 style="margin-top:40px">Everything to get online</h2><div class="grid">${[["🌐","Web hosting","Fast, secure hosting from $5.99/mo.","hosting"],["🔒","Domain privacy","Keep your contact info hidden for $9.99/yr.","search"],["🧭","DNS manager","Add A, CNAME, MX and TXT records in seconds.","account"]].map(([i,t,d,h])=>`<a class="card" href="#${h}"><div style="font-size:34px">${i}</div><h3 style="margin:6px 0">${t}</h3><div class="mt">${d}</div></a>`).join("")}</div></main>`);
+  bindSearch();
+}
+function results(){
+  const{base,tld}=parse(q);
+  let h=`<main style="padding-top:20px">${searchBar(q)}<div style="height:22px"></div>`;
+  if(!valid(base)){h+=`<div class="card"><b>“${esc(q)}” isn’t a valid domain name.</b><div class="mt">Use letters, numbers and hyphens only, and don’t start or end with a hyphen.</div></div></main>`}
+  else{
+    const rows=[tld,...Object.keys(TL).filter(t=>t!==tld)].map((t,i)=>{const s=status(base,t),n=base+"."+t,p=priceOf(base,t),ic=inCart(n)>-1;
+      return`<div class="rw ${i===0?"main":""}"><div class="n">${esc(n)}</div>${s==="taken"?'<span class="tag taken">Taken</span>':s==="own"?'<span class="tag own">You own this</span>':s==="prem"?'<span class="tag prem">Premium</span>':'<span class="tag free">Available</span>'}
+      ${s==="free"||s==="prem"?`<div style="text-align:right"><b>${M(p)}</b>${s==="free"?`<div class="old">${M(p*1.6)}</div>`:""}<div class="mt">1st yr · renews ${M(TL[t][1])}</div></div><button class="btn sm ${ic?"":"pri"}" data-act="${ic?"rmd":"add"}" data-n="${n}" data-p="${p}" data-t="${t}">${ic?"✓ In cart":"Add to cart"}</button>`:`<div class="mt">${s==="taken"?"Try another extension":""}</div>`}</div>`}).join("");
+    const s0=status(base,tld);
+    h+=`<h2>${s0==="free"||s0==="prem"?`🎉 ${esc(base+"."+tld)} is available!`:s0==="own"?`You own ${esc(base+"."+tld)}`:`${esc(base+"."+tld)} is taken`}</h2><div class="res">${rows}</div><div class="mt">Tip: shorter names (3 letters or fewer) are treated as premium.</div></main>`}
+  pg("home",h);bindSearch();
+}
+function hostingPg(){
+  pg("hosting",`<main><h2>Web hosting that grows with you</h2><div class="tg"><button data-act="term" data-v="m" class="${term==="m"?"on":""}">Monthly</button><button data-act="term" data-v="y" class="${term==="y"?"on":""}">Yearly (save 20%)</button></div>
+  <div class="grid">${PLANS.map(([n,p,f],i)=>{const v=term==="m"?p:+(p*12*.8).toFixed(2);const c=S.cart.findIndex(x=>x.type==="host"&&x.plan===n);return`<div class="card ${i===1?"hot":""}"><h3 style="margin:0">${n}</h3><div class="price">${M(v)}<small>/${term==="m"?"mo":"yr"}</small></div><ul>${f.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn ${c>-1?"":"pri"}" style="width:100%" data-act="${c>-1?"rmh":"addh"}" data-n="${n}" data-p="${v}">${c>-1?"✓ In cart (remove)":"Add to cart"}</button></div>`}).join("")}</div></main>`);
+}
+function totals(){
+  const sub=S.cart.reduce((a,i)=>a+i.price*(i.years||1)+(i.priv?PRIV*(i.years||1):0),0);
+  const disc=S.promo==="SAVE20"?sub*.2:0;return{sub,disc,total:sub-disc}
+}
+function cart(){
+  const t=totals();
+  pg("cart",`<main><h2>Your cart</h2>${S.cart.length?`<div class="two"><div>${S.cart.map((i,x)=>`<div class="card" style="margin-bottom:12px"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><div style="flex:1;min-width:160px"><b style="font-size:18px">${esc(i.type==="domain"?i.name:i.type==="renew"?"Renewal: "+i.name:i.plan+" hosting")}</b><div class="mt">${i.type==="host"?"Billed "+(i.term==="m"?"monthly":"yearly"):"Domain registration"}</div></div>
+  ${i.type!=="host"?`<select style="width:110px" data-chg="yrs" data-i="${x}" aria-label="Years">${[1,2,3,5,10].map(y=>`<option value="${y}" ${i.years===y?"selected":""}>${y} yr${y>1?"s":""}</option>`).join("")}</select>`:""}
+  <b>${M(i.price*(i.years||1))}</b><button class="btn sm" data-act="rm" data-i="${x}">Remove</button></div>
+  ${i.type==="domain"?`<label class="sw" style="margin-top:10px"><input type="checkbox" data-chg="priv" data-i="${x}" ${i.priv?"checked":""}> Add domain privacy (${M(PRIV)}/yr)</label>`:""}</div>`).join("")}</div>
+  <div class="sum"><h3 style="margin:0 0 8px">Order summary</h3><div class="l"><span>Subtotal</span><span>${M(t.sub)}</span></div>${t.disc?`<div class="l" style="color:var(--ok)"><span>Promo SAVE20</span><span>−${M(t.disc)}</span></div>`:""}<div class="l t"><span>Total</span><span>${M(t.total)}</span></div>
+  <div style="display:flex;gap:6px;margin:14px 0 4px"><input class="inp" id="pc" placeholder="Promo code" value="${esc(S.promo)}"><button class="btn sm" data-act="promo">Apply</button></div><button class="btn pri" style="width:100%;margin-top:10px" data-act="checkout">Continue to checkout</button></div></div>`
+  :`<div class="empty">Your cart is empty.<br><br><a class="btn pri" href="#home">Search domains</a></div>`}</main>`);
+}
+function checkout(){
+  if(!S.cart.length){location.hash="cart";return}
+  const t=totals(),e=coErr,fl=(id,l,ph,v="")=>`<div><label class="lab" for="${id}">${l}</label><input class="inp" id="${id}" placeholder="${ph}" value="${esc(v)}" autocomplete="off">${e[id]?`<div class="err">${e[id]}</div>`:""}</div>`;
+  pg("cart",`<main><h2>Checkout</h2><div class="two"><div class="card"><h3 style="margin-top:0">Contact</h3><div class="f">${fl("cn","Full name","Jane Doe")}${fl("ce","Email","jane@example.com")}</div><h3>Payment</h3><div class="mt">Demo only: use any 16 digits. Nothing is charged.</div><div class="f">${fl("cc","Card number","4242 4242 4242 4242")}${fl("cx","Expiry (MM/YY)","12/29")}${fl("cv","CVC","123")}</div></div>
+  <div class="sum"><h3 style="margin:0 0 8px">Total due</h3>${S.cart.map(i=>`<div class="l"><span>${esc(i.type==="host"?i.plan:i.name)}</span><span>${M(i.price*(i.years||1)+(i.priv?PRIV*(i.years||1):0))}</span></div>`).join("")}<div class="l t"><span>Total</span><span>${M(t.total)}</span></div><button class="btn pri" style="width:100%;margin-top:14px" data-act="pay" ${busy?"disabled":""}>${busy?"Processing…":"Pay "+M(t.total)}</button></div></div></main>`);
+}
+const addY=(d,y)=>{const x=new Date(d);x.setFullYear(x.getFullYear()+y);return x.getTime()};
+function pay(){
+  const g=id=>$("#"+id).value.trim(),e={};
+  if(g("cn").length<2)e.cn="Enter your name";if(!/^\S+@\S+\.\S+$/.test(g("ce")))e.ce="Enter a valid email";
+  if(g("cc").replace(/\s/g,"").length!==16||/\D/.test(g("cc").replace(/\s/g,"")))e.cc="Card number must be 16 digits";
+  if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(g("cx")))e.cx="Use MM/YY";if(!/^\d{3,4}$/.test(g("cv")))e.cv="3 or 4 digits";
+  coErr=e;if(Object.keys(e).length){checkout();return}
+  busy=true;checkout();
+  setTimeout(()=>{const t=totals(),now=Date.now(),items=[...S.cart];
+    items.forEach(i=>{
+      if(i.type==="domain")S.domains.push({id:"d"+now+Math.floor(Math.random()*999),name:i.name,exp:addY(now,i.years),auto:true,priv:i.priv,dns:[{id:"r1",type:"A",name:"@",val:"192.0.2.10",ttl:3600},{id:"r2",type:"CNAME",name:"www",val:"@",ttl:3600}]});
+      else if(i.type==="renew"){const d=S.domains.find(x=>x.name===i.name);if(d)d.exp=addY(Math.max(d.exp,now),i.years)}
+      else S.hosting.push({id:"h"+now,plan:i.plan,term:i.term,exp:i.term==="m"?now+30*864e5:addY(now,1)});
+    });
+    S.orders.unshift({id:"GD"+String(now).slice(-8),date:now,items:items.map(i=>i.type==="host"?i.plan+" hosting":i.type==="renew"?"Renew "+i.name:i.name),total:t.total});
+    S.cart=[];S.promo="";coErr={};busy=false;save();tab="domains";toast("Order complete. Thank you!");location.hash="account"},1200);
+}
+const dt=t=>new Date(t).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+function account(){
+  const T=[["domains","Domains ("+S.domains.length+")"],["hosting","Hosting ("+S.hosting.length+")"],["orders","Orders ("+S.orders.length+")"]];
+  let b="";
+  if(tab==="domains")b=S.domains.length?S.domains.map(d=>`<div class="card" style="margin-bottom:12px"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><div style="flex:1;min-width:180px"><b style="font-size:19px">${esc(d.name)}</b><div class="mt">Expires ${dt(d.exp)} ${d.priv?"· 🔒 Privacy on":""}</div></div><label class="sw"><input type="checkbox" data-chg="auto" data-id="${d.id}" ${d.auto?"checked":""}> Auto-renew</label><button class="btn sm" data-act="renew" data-id="${d.id}">Renew</button><a class="btn sm pri" href="#dns-${d.id}">DNS</a></div></div>`).join(""):`<div class="empty">No domains yet.<br><br><a class="btn pri" href="#home">Find a domain</a></div>`;
+  else if(tab==="hosting")b=S.hosting.length?S.hosting.map(h=>`<div class="card" style="margin-bottom:12px"><b style="font-size:19px">${h.plan} hosting</b><div class="mt">${h.term==="m"?"Monthly":"Yearly"} plan · renews ${dt(h.exp)} · <span style="color:var(--ok)">● Active</span></div></div>`).join(""):`<div class="empty">No hosting plans yet.<br><br><a class="btn pri" href="#hosting">View plans</a></div>`;
+  else b=S.orders.length?`<div class="card"><table><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th></tr>${S.orders.map(o=>`<tr><td>${o.id}</td><td>${dt(o.date)}</td><td>${o.items.map(esc).join(", ")}</td><td>${M(o.total)}</td></tr>`).join("")}</table></div>`:`<div class="empty">No orders yet.</div>`;
+  pg("account",`<main><h2>My Products</h2><div class="tabs">${T.map(([k,l])=>`<button class="${tab===k?"on":""}" data-act="tab" data-v="${k}">${l}</button>`).join("")}</div>${b}</main>`);
+}
+let dnsErr="";
+function dns(id){
+  const d=S.domains.find(x=>x.id===id);if(!d){location.hash="account";return}
+  pg("account",`<main><a href="#account" class="mt">← My Products</a><h2 style="margin-top:6px">DNS for ${esc(d.name)}</h2><div class="mt" style="margin-bottom:14px">Nameservers: ns1.clone-dns.net, ns2.clone-dns.net</div>
+  <div class="card" style="overflow-x:auto"><table><tr><th>Type</th><th>Name</th><th>Value</th><th>TTL</th><th></th></tr>${d.dns.map(r=>`<tr><td><b>${r.type}</b></td><td>${esc(r.name)}</td><td>${esc(r.val)}</td><td>${r.ttl}</td><td><button class="btn sm" data-act="rmr" data-id="${d.id}" data-r="${r.id}">Delete</button></td></tr>`).join("")||'<tr><td colspan="5" class="mt">No records.</td></tr>'}</table></div>
+  <h3>Add record</h3><div class="f"><div><label class="lab">Type</label><select id="rt">${["A","AAAA","CNAME","MX","TXT"].map(t=>`<option>${t}</option>`).join("")}</select></div><div><label class="lab">Name</label><input class="inp" id="rn" value="@"></div><div><label class="lab">Value</label><input class="inp" id="rv" placeholder="192.0.2.1"></div><div><label class="lab">TTL</label><select id="rl">${[600,3600,14400,86400].map(t=>`<option ${t===3600?"selected":""}>${t}</option>`).join("")}</select></div></div>
+  ${dnsErr?`<div class="err">${dnsErr}</div>`:""}<button class="btn pri" data-act="addr" data-id="${d.id}" style="margin-top:8px">Add record</button></main>`);
+}
+function addRec(id){
+  const d=S.domains.find(x=>x.id===id),t=$("#rt").value,n=$("#rn").value.trim()||"@",v=$("#rv").value.trim(),l=+$("#rl").value;let e="";
+  const host=/^([a-z0-9-]+\.)+[a-z]{2,}\.?$/i;
+  if(!v)e="Value is required.";
+  else if(t==="A"&&!(/^(\d{1,3}\.){3}\d{1,3}$/.test(v)&&v.split(".").every(x=>+x<=255)))e="Enter a valid IPv4 address.";
+  else if(t==="AAAA"&&!/^[0-9a-f:]+$/i.test(v)||t==="AAAA"&&!v.includes(":"))e="Enter a valid IPv6 address.";
+  else if((t==="CNAME"||t==="MX")&&!host.test(v)&&v!=="@")e="Enter a valid hostname.";
+  else if(!/^(@|[a-z0-9_*]([a-z0-9_.-]*[a-z0-9_])?)$/i.test(n))e="Invalid record name.";
+  dnsErr=e;if(e){dns(id);return}
+  d.dns.push({id:"r"+Date.now(),type:t,name:n,val:v,ttl:l});save();toast("Record added");dns(id);
+}
+function route(){
+  const h=(location.hash||"#home").slice(1);
+  if(h==="home")home();else if(h==="search")q?results():(location.hash="home");else if(h==="hosting")hostingPg();else if(h==="cart")cart();
+  else if(h==="checkout")checkout();else if(h==="account")account();else if(h.startsWith("dns-")){dnsErr="";dns(h.slice(4))}else home();
+}
+const rr=()=>{const y=scrollY;route();scrollTo(0,y)};
+function act(k,a){
+  const D=a.dataset;
+  if(k==="add"){S.cart.push({type:"domain",name:D.n,price:+D.p,years:1,priv:false});toast(D.n+" added to cart")}
+  else if(k==="rmd"){S.cart.splice(inCart(D.n),1)}
+  else if(k==="addh"){S.cart.push({type:"host",plan:D.n,price:+D.p,term});toast(D.n+" hosting added")}
+  else if(k==="rmh"){S.cart=S.cart.filter(i=>!(i.type==="host"&&i.plan===D.n))}
+  else if(k==="term"){term=D.v}
+  else if(k==="rm"){S.cart.splice(+D.i,1)}
+  else if(k==="promo"){const c=$("#pc").value.trim().toUpperCase();if(c==="SAVE20"){S.promo=c;toast("Promo applied: 20% off")}else{S.promo="";toast(c?"Invalid promo code":"Enter a code")}}
+  else if(k==="checkout"){location.hash="checkout";return}
+  else if(k==="pay"){pay();return}
+  else if(k==="tab"){tab=D.v;account();return}
+  else if(k==="renew"){const d=S.domains.find(x=>x.id===D.id);if(!S.cart.some(i=>i.type==="renew"&&i.name===d.name)){S.cart.push({type:"renew",name:d.name,price:TL[d.name.split(".").pop()][1],years:1})}toast("Renewal added to cart");save();location.hash="cart";return}
+  else if(k==="rmr"){const d=S.domains.find(x=>x.id===D.id);d.dns=d.dns.filter(r=>r.id!==D.r);toast("Record deleted");save();dns(D.id);return}
+  else if(k==="addr"){addRec(D.id);return}
+  save();rr();
+}
+app.addEventListener("click",e=>{
+  const c=e.target.closest("[data-q]");if(c){q=c.dataset.q;return}
+  const a=e.target.closest("[data-act]");if(a){e.preventDefault();act(a.dataset.act,a)}
+});
+app.addEventListener("change",e=>{
+  const t=e.target,k=t.dataset.chg;if(!k)return;
+  if(k==="yrs"){S.cart[+t.dataset.i].years=+t.value}else if(k==="priv"){S.cart[+t.dataset.i].priv=t.checked}
+  else if(k==="auto"){S.domains.find(d=>d.id===t.dataset.id).auto=t.checked;toast("Auto-renew "+(t.checked?"on":"off"));save();return}
+  save();rr();
+});
+$("#th").onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dk?"light":"dark"};
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
